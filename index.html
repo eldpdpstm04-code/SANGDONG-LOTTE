@@ -889,9 +889,9 @@ section[id]{scroll-margin-top:calc(var(--head) + 8px)}
         <p class="t" id="exTitle" aria-live="polite">84A 타입 6~9층 · 공급금액 14억 5,100만 원 기준 예시</p>
         <div class="v">
           <div><span>계약 시(1차)</span><b id="exPay1">1,000만 원</b></div>
-          <div><span>30일 이내(2차)</span><b id="exPay2">2,628만 원</b></div>
+          <div><span>30일 이내(2차)</span><b id="exPay2">2,627만 5,000원</b></div>
           <div><span>중도금 각 회차</span><b id="exPay3">1억 4,510만 원</b></div>
-          <div><span>잔금</span><b id="exPay4">5억 4,413만 원</b></div>
+          <div><span>잔금</span><b id="exPay4">5억 4,412만 5,000원</b></div>
         </div>
         <p class="ex-note" id="exNote">※ 동일 타입·층수라도 동·라인(향·조망)에 따라 공급금액이 달라집니다. 84A 최고 라인 15억 5,800만 원</p>
       </div>
@@ -1249,13 +1249,16 @@ const PAY_EXAMPLES = [
 ];
 const CONTRACT_1ST = 10000000;   /* 계약 시 1,000만 원 정액 (전 타입 동일) */
 
-/* 원 단위 금액을 '억/만 원' 표기로 변환합니다. (예: 507850000 → '5억 785만 원') */
+/* 원 단위 금액을 '억/만/원' 표기로 변환합니다. (예: 544125000 → '5억 4,412만 5,000원') */
 function korMoney(won){
   const eok = Math.floor(won / 100000000);
-  const man = Math.round((won % 100000000) / 10000);
+  const rest = won % 100000000;
+  const man = Math.floor(rest / 10000);
+  const wonRest = rest % 10000;
   let out = '';
   if (eok > 0) out += eok.toLocaleString('ko-KR') + '억';
   if (man > 0) out += (out ? ' ' : '') + man.toLocaleString('ko-KR') + '만';
+  if (wonRest > 0) return out + ' ' + wonRest.toLocaleString('ko-KR') + '원';
   return (out || '0') + ' 원';
 }
 
